@@ -13,7 +13,7 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 508 commits, 8 PRs, 30 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 507 commits, 8 PRs, 30 repos (public, all time; tower heights on a log scale)."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 39.8%, Python 34.9%, TypeScript 14.2%, JavaScript 4.9%, Other 6.3%"></picture>
 </div>
 
@@ -41,10 +41,11 @@
 </div>
 
 <div align="center">
-<a href="https://www.linkedin.com/in/hari-k-83569a31b/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn"></picture></a>
-<a href="mailto:hari.dharmaraj18@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email"></picture></a>
-<a href="https://github.com/HXRIkumar"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub"></picture></a>
-<a href="https://instagram.com/hxri_007"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram"></picture></a>
+<a href="https://hxri.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-hxri-dev-dark.svg"><img src="profile/cards/link-hxri-dev-light.svg" width="18.4%" alt="hxri.dev"></picture></a>
+<a href="https://www.linkedin.com/in/hari-k-83569a31b/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="18.4%" alt="LinkedIn"></picture></a>
+<a href="mailto:hari.dharmaraj18@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="18.4%" alt="Email"></picture></a>
+<a href="https://github.com/HXRIkumar"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="18.4%" alt="GitHub"></picture></a>
+<a href="https://instagram.com/hxri_007"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="18.4%" alt="Instagram"></picture></a>
 </div>
 
 <div align="center">

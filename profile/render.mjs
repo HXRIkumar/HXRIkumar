@@ -123,6 +123,7 @@ const CUSTOM_ICONS = {
   aws: (c, card) => `${card.text(12, 12.2, 'aws', { size: 9.4, weight: 700, fill: c, anchor: 'middle' })}<g fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 16.3c5 3 11.8 3.1 16.8.1"/><path d="M17.4 14.7l3.1 1.6-1.5 3"/></g>`,
   linkedin: (c, card) => `<rect x="2" y="2" width="20" height="20" rx="4.5" fill="${c}"/><g fill="${card.th.bg}"><circle cx="7.5" cy="7.4" r="1.65"/><rect x="6.1" y="9.7" width="2.8" height="8.4"/><path d="M10.9 9.7h2.7v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3.1 1.4 3.1 3.7v4.9h-2.8v-4.5c0-1.1-.3-1.8-1.3-1.8s-1.7.8-1.7 1.9v4.4h-2.8z"/></g>`,
   email: (c) => `<g fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M3.6 6.6l8.4 6.5 8.4-6.5"/></g>`,
+  web: (c) => `<g fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g>`,
 };
 function icon(card, name, x, y, size, color) {
   const key = name.toLowerCase();
@@ -612,7 +613,7 @@ function projectCard(mode, p) {
 }
 
 function linkCard(mode, link) {
-  const card = new Card({ id: `link-${link.label.toLowerCase()}`, mode, w: 300, h: 84, T: 12, title: link.label, desc: `${link.label}: ${link.url.replace(/^mailto:/, '')}` });
+  const card = new Card({ id: `link-${link.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, mode, w: 300, h: 84, T: 12, title: link.label, desc: `${link.label}: ${link.url.replace(/^mailto:/, '')}` });
   const { th } = card;
   card.add(`<g class="${card.reveal(0.15)}">${icon(card, link.icon, 24, 25, 34, th.accent)}</g>`);
   card.add(card.text(74, 51, link.label, { size: 22, weight: 700, cls: card.fadeIn(0.3) }));
@@ -699,7 +700,7 @@ const readme = [
   ...pairs(projects).flatMap((pair) => row(...pair.map(([p, c]) => linked(p.url, pic(c, '49%', `${p.name}: ${p.description} (${p.language})`))))),
   ...row(pic(ossHead, '100%')),
   ...pairs(oss).flatMap((pair) => row(...pair.map(([o, c]) => linked(o.url, pic(c, '49%', `${o.repo} #${o.number}: ${o.title}. Status: ${o.status}. ${o.proof}.`))))),
-  ...row(...links.map(([l, c]) => linked(l.url, pic(c, '23%', l.label)))),
+  ...row(...links.map(([l, c]) => linked(l.url, pic(c, `${(92 / links.length).toFixed(1)}%`, l.label)))),
   ...row(pic(footer, '100%')),
 ].join('\n');
 await writeFile(new URL('../README.md', ROOT), readme);

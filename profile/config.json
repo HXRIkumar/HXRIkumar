@@ -144,6 +144,11 @@
   },
   "links": [
     {
+      "label": "hxri.dev",
+      "url": "https://hxri.dev",
+      "icon": "web"
+    },
+    {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/hari-k-83569a31b/",
       "icon": "linkedin"
