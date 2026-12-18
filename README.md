@@ -13,7 +13,7 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 511 commits, 8 PRs, 27 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 522 commits, 8 PRs, 27 repos (public, all time; tower heights on a log scale)."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 38.4%, Python 33.7%, TypeScript 17.0%, JavaScript 4.8%, Other 6.1%"></picture>
 </div>
 
