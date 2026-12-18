@@ -13,8 +13,8 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 498 commits, 8 PRs, 29 repos (public, all time; tower heights on a log scale)."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 40.3%, Python 35.2%, TypeScript 14.1%, JavaScript 4.9%, Other 5.5%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 507 commits, 8 PRs, 30 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 39.8%, Python 34.9%, TypeScript 14.2%, JavaScript 4.9%, Other 6.3%"></picture>
 </div>
 
 <div align="center">
@@ -27,7 +27,7 @@
 </div>
 
 <div align="center">
-<a href="https://pulsepoll-live.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-pulsepoll-dark.svg"><img src="profile/cards/project-pulsepoll-light.svg" width="49%" alt="PulsePoll: Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes. (Go)"></picture></a>
+<a href="https://github.com/HXRIkumar/pulsepoll"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-pulsepoll-dark.svg"><img src="profile/cards/project-pulsepoll-light.svg" width="49%" alt="PulsePoll: Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes. (Go)"></picture></a>
 <a href="https://github.com/HXRIkumar/AgentProof"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agentproof-dark.svg"><img src="profile/cards/project-agentproof-light.svg" width="49%" alt="AgentProof: Cited support drafts with human review; 38/64 → 50/64 correct on a 64-case eval. (Python)"></picture></a>
 </div>
 

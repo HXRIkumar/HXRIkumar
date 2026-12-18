@@ -91,13 +91,13 @@
     },
     {
       "name": "PulsePoll",
-      "url": "https://pulsepoll-live.onrender.com/",
+      "url": "https://github.com/HXRIkumar/pulsepoll",
       "description": "Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes.",
       "language": "Go",
       "tags": [
         "realtime",
         "Redis",
-        "live demo"
+        "WebSockets"
       ]
     },
     {
