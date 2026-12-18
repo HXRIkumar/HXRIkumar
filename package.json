@@ -1,0 +1,20 @@
+{
+  "name": "hxrikumar-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated contribution-square cards for the HXRIkumar GitHub profile README.",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

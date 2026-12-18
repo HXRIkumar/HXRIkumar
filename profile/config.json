@@ -1,0 +1,86 @@
+{
+  "username": "HXRIkumar",
+  "header": {
+    "name": "HARI",
+    "role": "AI & Forward Deployed Engineer",
+    "location": "Chennai, India",
+    "subline": "I ship LLM features and customer integrations to production."
+  },
+  "about": [
+    { "message": "open to full-time AI and forward-deployed roles · B.Tech 2027", "date": "today" },
+    { "message": "FDE intern at Xeno: retail integrations, data pipelines, AI agents", "date": "Jul–Dec 2026" },
+    { "message": "built Axiom at TalbotIQ (Malaysia): the AI proposes, a person approves", "date": "May–Nov 2026" },
+    { "message": "automated CAD tread-pattern tuning for Apollo Tyres R&D", "date": "Apr–Oct 2026" },
+    { "message": "upstream fixes to Promptfoo and Instructor", "date": "2026" },
+    { "message": "data analyst intern at Tata Electronics, Hosur", "date": "Dec 2025" },
+    { "message": "init: B.Tech CSE at SRM Institute of Science and Technology", "date": "2023" }
+  ],
+  "stats": ["commits", "pullRequests", "issues", "stars", "repos"],
+  "languages": {
+    "top": 4,
+    "excludeRepos": ["aura_preprocessor", "AURA-2.0"]
+  },
+  "stack": [
+    "Python", "TypeScript", "Java", "Go", "FastAPI", "Django", "Spring Boot", "Next.js",
+    "React", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS", "Google Cloud", "PyTorch"
+  ],
+  "projects": [
+    {
+      "name": "loopwise",
+      "url": "https://github.com/HXRIkumar/loopwise",
+      "description": "LLM agent that proposes campaigns from live data; a human approves every send.",
+      "language": "TypeScript",
+      "tags": ["agents", "human-in-the-loop", "evals"]
+    },
+    {
+      "name": "AgentProof",
+      "url": "https://github.com/HXRIkumar/AgentProof",
+      "description": "Cited support drafts with human review; 38/64 → 50/64 correct on a 64-case eval.",
+      "language": "Python",
+      "tags": ["RAG", "evals", "FastAPI"]
+    },
+    {
+      "name": "Leadscout",
+      "url": "https://github.com/HXRIkumar/Leadscout",
+      "description": "Turns company pages into cited briefs; drops any claim it can't quote. 92.3% precision.",
+      "language": "Python",
+      "tags": ["extraction", "CLI", "BM25"]
+    },
+    {
+      "name": "retailiq",
+      "url": "https://github.com/HXRIkumar/retailiq",
+      "description": "Retention console: RFM segments and Groq-drafted campaigns with a vetted fallback.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "LLM", "live demo"]
+    }
+  ],
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hari-k-83569a31b/", "icon": "linkedin" },
+    { "label": "Email", "url": "mailto:hari.dharmaraj18@gmail.com", "icon": "email" },
+    { "label": "GitHub", "url": "https://github.com/HXRIkumar", "icon": "github" },
+    { "label": "Instagram", "url": "https://instagram.com/hxri_007", "icon": "instagram" }
+  ],
+  "photo": {
+    "file": "avatar.webp",
+    "crop": { "centerX": 627, "top": 244, "size": 600 },
+    "grid": 40
+  },
+  "theme": {
+    "light": {
+      "bg": "#ffffff",
+      "border": "#d5dbe6",
+      "text": "#151f32",
+      "muted": "#586478",
+      "accent": "#2b5bc2",
+      "squares": ["#e6ebf5", "#bed2f6", "#82a8ed", "#4a75d5", "#2342a3"]
+    },
+    "dark": {
+      "bg": "#121a27",
+      "border": "#2a3447",
+      "text": "#eaeff7",
+      "muted": "#a4aec2",
+      "accent": "#96bfff",
+      "squares": ["#1e2735", "#2c416d", "#3d63b0", "#6290e7", "#a9cbff"]
+    }
+  }
+}
