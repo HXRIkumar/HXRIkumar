@@ -13,22 +13,22 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 387 commits, 8 PRs, 28 repos (public, all time; tower heights on a log scale)."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: Python 54.3%, TypeScript 26.0%, JavaScript 8.1%, CSS 4.9%, Other 6.6%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 497 commits, 8 PRs, 29 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 40.3%, Python 35.2%, TypeScript 14.1%, JavaScript 4.9%, Other 5.5%"></picture>
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects. Selected work. Each card opens the repository."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects. Selected work. Each card opens the project."></picture>
 </div>
 
 <div align="center">
-<a href="https://github.com/HXRIkumar/loopwise"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-loopwise-dark.svg"><img src="profile/cards/project-loopwise-light.svg" width="49%" alt="loopwise: LLM agent that proposes campaigns from live data; a human approves every send. (TypeScript)"></picture></a>
+<a href="https://github.com/HXRIkumar/loopwise"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-loopwise-dark.svg"><img src="profile/cards/project-loopwise-light.svg" width="49%" alt="loopwise: LLM agent proposes campaigns from live data; a human approves every send. Evals gate CI. (TypeScript)"></picture></a>
+<a href="https://github.com/HXRIkumar/talentgraph-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-talentgraph-ai-dark.svg"><img src="profile/cards/project-talentgraph-ai-light.svg" width="49%" alt="TalentGraph AI: Résumé analysis that only reports skills found in the text, with explainable scores. (Python)"></picture></a>
+</div>
+
+<div align="center">
+<a href="https://pulsepoll-live.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-pulsepoll-dark.svg"><img src="profile/cards/project-pulsepoll-light.svg" width="49%" alt="PulsePoll: Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes. (Go)"></picture></a>
 <a href="https://github.com/HXRIkumar/AgentProof"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agentproof-dark.svg"><img src="profile/cards/project-agentproof-light.svg" width="49%" alt="AgentProof: Cited support drafts with human review; 38/64 → 50/64 correct on a 64-case eval. (Python)"></picture></a>
-</div>
-
-<div align="center">
-<a href="https://github.com/HXRIkumar/Leadscout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-leadscout-dark.svg"><img src="profile/cards/project-leadscout-light.svg" width="49%" alt="Leadscout: Turns company pages into cited briefs; drops any claim it can't quote. 92.3% precision. (Python)"></picture></a>
-<a href="https://github.com/HXRIkumar/retailiq"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-retailiq-dark.svg"><img src="profile/cards/project-retailiq-light.svg" width="49%" alt="retailiq: Retention console: RFM segments and Groq-drafted campaigns with a vetted fallback. (TypeScript)"></picture></a>
 </div>
 
 <div align="center">

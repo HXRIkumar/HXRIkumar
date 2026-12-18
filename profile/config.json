@@ -7,51 +7,109 @@
     "subline": "I ship LLM features and customer integrations to production."
   },
   "about": [
-    { "message": "open to full-time AI and forward-deployed roles · B.Tech 2027", "date": "today" },
-    { "message": "FDE intern at Xeno: retail integrations, data pipelines, AI agents", "date": "Jul–Dec 2026" },
-    { "message": "built Axiom at TalbotIQ (Malaysia): the AI proposes, a person approves", "date": "May–Nov 2026" },
-    { "message": "automated CAD tread-pattern tuning for Apollo Tyres R&D", "date": "Apr–Oct 2026" },
-    { "message": "upstream fixes to Promptfoo and Instructor", "date": "2026" },
-    { "message": "data analyst intern at Tata Electronics, Hosur", "date": "Dec 2025" },
-    { "message": "init: B.Tech CSE at SRM Institute of Science and Technology", "date": "2023" }
+    {
+      "message": "open to full-time AI and forward-deployed roles · B.Tech 2027",
+      "date": "today"
+    },
+    {
+      "message": "FDE intern at Xeno: retail integrations, data pipelines, AI agents",
+      "date": "Jul–Dec 2026"
+    },
+    {
+      "message": "built Axiom at TalbotIQ (Malaysia): the AI proposes, a person approves",
+      "date": "May–Nov 2026"
+    },
+    {
+      "message": "automated CAD tread-pattern tuning for Apollo Tyres R&D",
+      "date": "Apr–Oct 2026"
+    },
+    {
+      "message": "upstream fixes to Promptfoo and Instructor",
+      "date": "2026"
+    },
+    {
+      "message": "data analyst intern at Tata Electronics, Hosur",
+      "date": "Dec 2025"
+    },
+    {
+      "message": "init: B.Tech CSE at SRM Institute of Science and Technology",
+      "date": "2023"
+    }
   ],
-  "stats": ["commits", "pullRequests", "repos"],
+  "stats": [
+    "commits",
+    "pullRequests",
+    "repos"
+  ],
   "languages": {
     "top": 4,
-    "excludeRepos": ["aura_preprocessor", "AURA-2.0"]
+    "excludeRepos": [
+      "aura_preprocessor",
+      "AURA-2.0"
+    ]
   },
   "stack": [
-    "Python", "TypeScript", "Java", "Go", "FastAPI", "Django", "Spring Boot", "Next.js",
-    "React", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS", "Google Cloud", "PyTorch"
+    "Python",
+    "TypeScript",
+    "Java",
+    "Go",
+    "FastAPI",
+    "Django",
+    "Spring Boot",
+    "Next.js",
+    "React",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Google Cloud",
+    "PyTorch"
   ],
   "projects": [
     {
       "name": "loopwise",
       "url": "https://github.com/HXRIkumar/loopwise",
-      "description": "LLM agent that proposes campaigns from live data; a human approves every send.",
+      "description": "LLM agent proposes campaigns from live data; a human approves every send. Evals gate CI.",
       "language": "TypeScript",
-      "tags": ["agents", "human-in-the-loop", "evals"]
+      "tags": [
+        "agents",
+        "evals",
+        "MCP"
+      ]
+    },
+    {
+      "name": "TalentGraph AI",
+      "url": "https://github.com/HXRIkumar/talentgraph-ai",
+      "description": "Résumé analysis that only reports skills found in the text, with explainable scores.",
+      "language": "Python",
+      "tags": [
+        "LangGraph",
+        "FastAPI",
+        "embeddings"
+      ]
+    },
+    {
+      "name": "PulsePoll",
+      "url": "https://pulsepoll-live.onrender.com/",
+      "description": "Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes.",
+      "language": "Go",
+      "tags": [
+        "realtime",
+        "Redis",
+        "live demo"
+      ]
     },
     {
       "name": "AgentProof",
       "url": "https://github.com/HXRIkumar/AgentProof",
       "description": "Cited support drafts with human review; 38/64 → 50/64 correct on a 64-case eval.",
       "language": "Python",
-      "tags": ["RAG", "evals", "FastAPI"]
-    },
-    {
-      "name": "Leadscout",
-      "url": "https://github.com/HXRIkumar/Leadscout",
-      "description": "Turns company pages into cited briefs; drops any claim it can't quote. 92.3% precision.",
-      "language": "Python",
-      "tags": ["extraction", "CLI", "BM25"]
-    },
-    {
-      "name": "retailiq",
-      "url": "https://github.com/HXRIkumar/retailiq",
-      "description": "Retention console: RFM segments and Groq-drafted campaigns with a vetted fallback.",
-      "language": "TypeScript",
-      "tags": ["Next.js", "LLM", "live demo"]
+      "tags": [
+        "RAG",
+        "evals",
+        "FastAPI"
+      ]
     }
   ],
   "openSource": {
@@ -64,7 +122,10 @@
         "title": "fix(assertions): preserve JavaScript grader method receivers",
         "status": "open · in review",
         "state": "open",
-        "tests": [17, 4],
+        "tests": [
+          17,
+          4
+        ],
         "proof": "17 loader cases + 4 compiled-CLI smoke tests"
       },
       {
@@ -74,20 +135,42 @@
         "title": "fix(genai): preserve generation options without a response model",
         "status": "fix shipped in v1.18 via #3056",
         "state": "shipped",
-        "tests": [14],
+        "tests": [
+          14
+        ],
         "proof": "14 parameterised regression tests"
       }
     ]
   },
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hari-k-83569a31b/", "icon": "linkedin" },
-    { "label": "Email", "url": "mailto:hari.dharmaraj18@gmail.com", "icon": "email" },
-    { "label": "GitHub", "url": "https://github.com/HXRIkumar", "icon": "github" },
-    { "label": "Instagram", "url": "https://instagram.com/hxri_007", "icon": "instagram" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hari-k-83569a31b/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:hari.dharmaraj18@gmail.com",
+      "icon": "email"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/HXRIkumar",
+      "icon": "github"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/hxri_007",
+      "icon": "instagram"
+    }
   ],
   "photo": {
     "file": "avatar.webp",
-    "crop": { "centerX": 627, "top": 244, "size": 600 },
+    "crop": {
+      "centerX": 627,
+      "top": 244,
+      "size": 600
+    },
     "grid": 40
   },
   "theme": {
@@ -98,7 +181,13 @@
       "muted": "#586478",
       "accent": "#2b5bc2",
       "success": "#1a7f37",
-      "squares": ["#e6ebf5", "#bed2f6", "#82a8ed", "#4a75d5", "#2342a3"]
+      "squares": [
+        "#e6ebf5",
+        "#bed2f6",
+        "#82a8ed",
+        "#4a75d5",
+        "#2342a3"
+      ]
     },
     "dark": {
       "bg": "#121a27",
@@ -107,7 +196,13 @@
       "muted": "#a4aec2",
       "accent": "#96bfff",
       "success": "#3fb950",
-      "squares": ["#1e2735", "#2c416d", "#3d63b0", "#6290e7", "#a9cbff"]
+      "squares": [
+        "#1e2735",
+        "#2c416d",
+        "#3d63b0",
+        "#6290e7",
+        "#a9cbff"
+      ]
     }
   }
 }

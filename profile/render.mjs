@@ -584,7 +584,7 @@ function wrap(text, max) {
   return best;
 }
 function projectCard(mode, p) {
-  const card = new Card({ id: `project-${p.name.toLowerCase()}`, mode, w: 630, h: 230, T: 12, title: `${p.name} (${p.language})`, desc: `${p.description.replace(/\.$/, '')}. Tags: ${p.tags.join(', ')}.` });
+  const card = new Card({ id: `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, mode, w: 630, h: 230, T: 12, title: `${p.name} (${p.language})`, desc: `${p.description.replace(/\.$/, '')}. Tags: ${p.tags.join(', ')}.` });
   const { th } = card;
   const P = 32;
   const repoIcon = ['####.', '#..#.', '#..#.', '####.', '#.#..'];
@@ -670,7 +670,7 @@ const about = await emit(aboutCard);
 const stack = await emit(stackCard);
 const stats = await emit(statsCard);
 const langs = await emit(languagesCard);
-const projectsHead = await emit((m) => headingCard(m, 'projects', 'Projects', 'Selected work. Each card opens the repository.'));
+const projectsHead = await emit((m) => headingCard(m, 'projects', 'Projects', 'Selected work. Each card opens the project.'));
 const projects = [];
 for (const p of config.projects) projects.push([p, await emit((m) => projectCard(m, p))]);
 const ossHead = await emit((m) => headingCard(m, 'open-source', 'Open source', config.openSource.subtitle));
