@@ -24,24 +24,14 @@ try {
 }
 
 function sampleData() {
-  const rand = rng(7);
-  const today = new Date();
-  const days = [];
-  for (let i = 364; i >= 0; i--) {
-    const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i));
-    const active = rand() < 0.55;
-    const count = active ? 1 + Math.floor(rand() ** 2 * 14) : 0;
-    days.push({ date: d.toISOString().slice(0, 10), count, level: count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4 });
-  }
   return {
     login: config.username,
-    fetchedAt: today.toISOString(),
+    fetchedAt: new Date().toISOString(),
     commits: 420, pullRequests: 24, issues: 9, stars: 12, repos: 18, followers: 10,
     repositories: [
       { name: 'sample-a', stars: 0, languages: [{ name: 'Python', color: '#3572A5', size: 520 }, { name: 'TypeScript', color: '#3178c6', size: 300 }] },
       { name: 'sample-b', stars: 0, languages: [{ name: 'Go', color: '#00ADD8', size: 90 }, { name: 'Shell', color: '#89e051', size: 40 }, { name: 'CSS', color: '#663399', size: 50 }] },
     ],
-    calendar: { total: days.reduce((s, d) => s + d.count, 0), days },
   };
 }
 
@@ -63,8 +53,6 @@ function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const utc = (iso) => new Date(iso.slice(0, 10) + 'T00:00:00Z');
 const fmtNum = (n) => n.toLocaleString('en-US');
 
 // colour: hex <-> OKLab, for the face ramp and a few derived colours
@@ -466,14 +454,14 @@ function statsCard(mode) {
   const P = 32;
   card.label(P, 50, 'GitHub stats', 'public · all-time · log scale', { usesData: true });
   const max = Math.max(1, ...values), Hmax = 11, cell = 20, sqs = 16, base = 352;
-  const slot = (630 - 2 * P) / keys.length;
+  const slot = (630 - 2 * P) / keys.length, wide = keys.length <= 3 ? 4 : 3; // towers widen when there are few
   card.add(`<rect x="${P}" y="${base + 10}" width="${630 - 2 * P}" height="2" rx="1" fill="${th.border}"/>`);
   keys.forEach((k, t) => {
     const v = values[t];
     const rows = v > 0 ? Math.max(1, Math.round((Hmax * Math.log10(v + 1)) / Math.log10(max + 1))) : 0;
-    const cx = P + slot * t + slot / 2, x0 = cx - (3 * cell - (cell - sqs)) / 2;
-    if (rows === 0) for (let c = 0; c < 3; c++) card.add(`<rect x="${f(x0 + c * cell)}" y="${base - sqs}" width="${sqs}" height="${sqs}" rx="3.5" fill="${th.sq[0]}"/>`);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < 3; c++) {
+    const cx = P + slot * t + slot / 2, x0 = cx - (wide * cell - (cell - sqs)) / 2;
+    if (rows === 0) for (let c = 0; c < wide; c++) card.add(`<rect x="${f(x0 + c * cell)}" y="${base - sqs}" width="${sqs}" height="${sqs}" rx="3.5" fill="${th.sq[0]}"/>`);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < wide; c++) {
       const level = 1 + Math.min(3, Math.floor((4 * r) / Hmax));
       const s = 0.3 + t * 0.12 + r * 0.075 + c * 0.02;
       card.add(`<rect x="${f(x0 + c * cell)}" y="${base - sqs - r * cell}" width="${sqs}" height="${sqs}" rx="3.5" fill="${th.sq[level]}" class="${card.reveal(s, { from: 'opacity:0;transform:translateY(-70px)', d: 0.4, ease: 'cubic-bezier(.3,1.25,.5,1)' })}"/>`);
@@ -532,98 +520,48 @@ function languagesCard(mode) {
   return card;
 }
 
-function streakInfo() {
-  const days = data.calendar.days;
-  let longest = { len: 0 }, run = 0, start = 0;
-  days.forEach((d, i) => {
-    if (d.count > 0) { if (!run) start = i; run++; if (run >= longest.len) longest = { len: run, start, end: i }; } else run = 0;
-  });
-  let end = days.length - 1;
-  if (end >= 0 && days[end].count === 0) end--; // today is not over yet
-  let k = end;
-  while (k >= 0 && days[k].count > 0) k--;
-  const current = end - k > 0 ? { len: end - k, start: k + 1, end } : { len: 0 };
-  return { days, longest, current };
-}
-function dateRange(days, a, b) {
-  if (a === undefined) return 'no streak yet';
-  const A = utc(days[a].date), B = utc(days[b].date), thisYear = utc(days.at(-1).date).getUTCFullYear();
-  const one = (d, withYear) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}${withYear ? ', ' + d.getUTCFullYear() : ''}`;
-  if (a === b) return one(A, A.getUTCFullYear() !== thisYear);
-  const sameYear = A.getUTCFullYear() === B.getUTCFullYear();
-  return `${one(A, !sameYear)} – ${one(B, B.getUTCFullYear() !== thisYear || !sameYear)}`;
-}
-function streakCard(mode) {
-  const { days, longest, current } = streakInfo();
-  const plural = (n) => `${n} day${n === 1 ? '' : 's'}`;
-  const card = new Card({
-    id: 'streak', mode, w: 1280, h: 320, T: 14, title: 'Contributions',
-    desc: (sample ? 'Sample data. ' : '') + `${fmtNum(data.calendar.total)} contributions in the last year. Current streak ${plural(current.len)}${current.len ? ` (${dateRange(days, current.start, current.end)})` : ''}. Longest streak ${plural(longest.len)}${longest.len ? ` (${dateRange(days, longest.start, longest.end)})` : ''}.`,
-  });
+function headingCard(mode, id, title, subtitle) {
+  const card = new Card({ id, mode, w: 1280, h: 104, T: 12, title, desc: subtitle });
   const { th } = card;
-  card.label(40, 52, 'Contributions', 'last 12 months', { usesData: true });
-  const cell = 15.5, sqs = 12.5, gx = 88, gy = 112;
-  const wd0 = utc(days[0].date).getUTCDay();
-  const pos = (i) => ({ c: Math.floor((i + wd0) / 7), r: (i + wd0) % 7 });
-  const cols = pos(days.length - 1).c + 1;
-  ['Mon', 'Wed', 'Fri'].forEach((d, i) => card.add(card.text(gx - 12, gy + (1 + 2 * i) * cell + sqs - 1.5, d, { size: 13, fill: th.muted, anchor: 'end', cls: card.fadeIn(0.2) })));
-  let lastLabel = -3;
-  days.forEach((d, i) => {
-    const { c, r } = pos(i), date = utc(d.date);
-    if (date.getUTCDate() === 1 && c - lastLabel >= 3 && c < cols - 1) {
-      card.add(card.text(gx + c * cell, gy - 12, MONTHS[date.getUTCMonth()], { size: 13, fill: th.muted, cls: card.fadeIn(0.2 + c * 0.025) }));
-      lastLabel = c;
-    }
-    card.add(`<rect x="${f(gx + c * cell)}" y="${f(gy + r * cell)}" width="${sqs}" height="${sqs}" rx="2.6" fill="${th.sq[d.level]}" class="${card.reveal(0.2 + c * 0.028 + r * 0.012, { d: 0.35 })}"/>`);
-  });
-  // the longest streak lights up day by day
-  const lightAt = 2.0, step = longest.len ? Math.min(0.09, 1.8 / longest.len) : 0;
-  for (let i = longest.start ?? 0, j = 0; longest.len && i <= longest.end; i++, j++) {
-    const { c, r } = pos(i);
-    card.add(`<rect x="${f(gx + c * cell)}" y="${f(gy + r * cell)}" width="${sqs}" height="${sqs}" rx="2.6" fill="${th.sq[4]}" class="${card.reveal(lightAt + j * step, { from: 'opacity:0;transform:scale(.4)', d: 0.3 })}"/>`);
-  }
-  // and an outline is drawn around it, through the gaps between the squares
-  if (longest.len) {
-    const m = 2.2, gap = cell - sqs;
-    const L = (c) => gx + c * cell - m, R = (c) => gx + c * cell + sqs + m, mid = (c) => gx + c * cell - gap / 2;
-    const T = (r) => gy + r * cell - m, B = (r) => gy + r * cell + sqs + m;
-    const a = pos(longest.start), b = pos(longest.end);
-    const pts = a.c === b.c
-      ? [[L(a.c), T(a.r)], [R(a.c), T(a.r)], [R(a.c), B(b.r)], [L(a.c), B(b.r)]]
-      : [[L(a.c), T(a.r)], [mid(a.c + 1), T(a.r)], [mid(a.c + 1), T(0)], [R(b.c), T(0)], [R(b.c), B(b.r)], [mid(b.c), B(b.r)], [mid(b.c), B(6)], [L(a.c), B(6)]];
-    const len = pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0);
-    const d = 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
-    card.add(`<path d="${d}" fill="none" stroke="${th.text}" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="${f(len)}" class="${card.reveal(lightAt, { from: `stroke-dashoffset:${f(len)}`, to: 'stroke-dashoffset:0', d: Math.max(0.6, longest.len * step), ease: 'linear' })}"/>`);
-  }
-  // legend
-  const legendY = gy + 7 * cell + 22, legendRight = gx + cols * cell - (cell - sqs);
-  const lx = legendRight - 5 * cell - textWidth('More', 13) - 8;
-  card.add(`<g class="${card.fadeIn(1.6)}">` + card.text(lx - 8, legendY + 10.5, 'Less', { size: 13, fill: th.muted, anchor: 'end' }) +
-    th.sq.map((c, i) => `<rect x="${f(lx + i * cell)}" y="${legendY}" width="${sqs}" height="${sqs}" rx="2.6" fill="${c}"/>`).join('') +
-    card.text(lx + 5 * cell + 5, legendY + 10.5, 'More', { size: 13, fill: th.muted }) + '</g>');
-  const keyX = gx, keyW = sqs;
-  card.add(`<g class="${card.fadeIn(lightAt)}"><rect x="${keyX}" y="${legendY}" width="${keyW}" height="${keyW}" rx="2.6" fill="${th.sq[4]}"/><rect x="${keyX - 2.2}" y="${legendY - 2.2}" width="${keyW + 4.4}" height="${keyW + 4.4}" rx="4" fill="none" stroke="${th.text}" stroke-width="1.6"/>${card.text(keyX + 26, legendY + 10.5, 'longest streak', { size: 13, fill: th.muted })}</g>`);
-
-  // numbers beside the graph
-  const sx = 960;
-  card.add(`<rect x="${sx - 26}" y="${gy - 22}" width="2" height="${7 * cell + 54}" rx="1" fill="${th.border}"/>`);
-  card.add(`<g class="${card.fadeIn(0.6, 12)}">` + card.text(sx, gy + 18, fmtNum(data.calendar.total), { size: 40, weight: 700 }) + card.text(sx, gy + 46, 'contributions in the last year', { size: 15, fill: th.muted }) + '</g>');
-  const block = (y, title, s, k) =>
-    `<g class="${card.fadeIn(k, 12)}">` + card.text(sx, y, title, { size: 15, fill: th.muted }) +
-    card.text(sx, y + 30, plural(s.len), { size: 24, weight: 700, fill: title.startsWith('Longest') ? th.accent : th.text }) +
-    card.text(sx + textWidth(plural(s.len), 24) + 14, y + 30, s.len ? dateRange(days, s.start, s.end) : '', { size: 15, fill: th.muted }) + '</g>';
-  card.add(block(gy + 92, 'Current streak', current, 0.9));
-  card.add(block(gy + 158, 'Longest streak', longest, lightAt + longest.len * step));
+  card.label(40, 48, title, '');
+  card.add(card.text(40, 80, subtitle, { size: 17, fill: th.muted, cls: card.fadeIn(0.35) }));
+  const n = 12, cell = 22, x0 = 1240 - n * cell + 4;
+  for (let i = 0; i < n; i++) card.add(`<rect x="${x0 + i * cell}" y="42" width="18" height="18" rx="4" fill="${th.sq[1 + Math.floor((i * 4) / n)]}" class="${card.reveal(0.3 + i * 0.06)}"/>`);
   return card;
 }
 
-function projectsHeadingCard(mode) {
-  const card = new Card({ id: 'projects', mode, w: 1280, h: 104, T: 12, title: 'Projects', desc: 'Selected projects. Each card links to its repository.' });
+// Pull-request glyph on a 24-unit grid.
+const PR_ICON = (c) => `<g fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M6 8v8M18 16v-6a3 3 0 0 0-3-3h-4.5"/><path d="M12.8 4.6 10.5 7l2.3 2.4"/></g>`;
+
+// An upstream pull request: repo and number, title, status, and one square per test that lights up in turn.
+function openSourceCard(mode, o) {
+  const name = o.repo.split('/').pop();
+  const card = new Card({ id: `oss-${name.toLowerCase()}`, mode, w: 630, h: 276, T: 12, title: `${o.repo} #${o.number}`, desc: `${o.title}. Status: ${o.status}. ${o.proof}.` });
   const { th } = card;
-  card.label(40, 48, 'Projects', '');
-  card.add(card.text(40, 80, 'Selected work. Each card opens the repository.', { size: 17, fill: th.muted, cls: card.fadeIn(0.35) }));
-  const n = 12, cell = 22, x0 = 1240 - n * cell + 4;
-  for (let i = 0; i < n; i++) card.add(`<rect x="${x0 + i * cell}" y="42" width="18" height="18" rx="4" fill="${th.sq[1 + Math.floor((i * 4) / n)]}" class="${card.reveal(0.3 + i * 0.06)}"/>`);
+  const P = 32;
+  card.add(`<g class="${card.reveal(0.1)}"><g transform="translate(${P} 38) scale(1.2)">${PR_ICON(th.sq[3])}</g></g>`);
+  card.add(`<g class="${card.fadeIn(0.3)}">${card.text(P + 42, 60, o.repo, { size: 22, weight: 700, fill: th.accent })}${card.text(P + 42 + textWidth(o.repo, 22) + 12, 60, `#${o.number}`, { size: 22, fill: th.muted })}</g>`);
+  card.add(`<g fill="none" stroke="${th.muted}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${card.fadeIn(0.45, 12)}"><path d="M584 52l12-12M586 40h10v10"/></g>`);
+
+  const size = [18, 17, 16, 15].find((s) => wrap(o.title, Math.floor((630 - 2 * P) / (CHAR * s))).length <= 2) ?? 15;
+  const lines = wrap(o.title, Math.floor((630 - 2 * P) / (CHAR * size)));
+  if (lines.length > 2) console.warn(`render: title of ${o.repo} #${o.number} needs ${lines.length} lines; shorten it in config.json`);
+  lines.slice(0, 2).forEach((line, i) => card.add(card.text(P, 104 + i * 27, line, { size, cls: card.fadeIn(0.5 + i * 0.12) })));
+
+  const color = o.state === 'shipped' ? th.success : th.accent;
+  const pw = 34 + textWidth(o.status, 15) + 14;
+  card.add(`<g class="${card.reveal(0.8, { from: 'opacity:0;transform:scale(.7)', d: 0.35, origin: '0 50%' })}"><rect x="${P}" y="152" width="${f(pw)}" height="30" rx="15" fill="none" stroke="${color}" stroke-width="1.5"/><circle cx="${P + 17}" cy="167" r="5" fill="${color}"/>${card.text(P + 32, 172, o.status, { size: 15, fill: color })}</g>`);
+
+  const cell = 22, sqs = 18, ty = 200;
+  let x = P, k = 0;
+  o.tests.forEach((n, g) => {
+    if (g) x += 12;
+    for (let i = 0; i < n; i++, k++, x += cell) {
+      card.add(`<rect x="${x}" y="${ty}" width="${sqs}" height="${sqs}" rx="4" fill="${th.sq[0]}"/>`);
+      card.add(`<rect x="${x}" y="${ty}" width="${sqs}" height="${sqs}" rx="4" fill="${th.sq[4]}" class="${card.reveal(1.0 + k * 0.07, { d: 0.3 })}"/>`);
+    }
+  });
+  card.add(card.text(P, ty + sqs + 28, o.proof, { size: 15, fill: th.muted, cls: card.fadeIn(1.1 + k * 0.07) }));
   return card;
 }
 
@@ -635,7 +573,15 @@ function wrap(text, max) {
     if (cur && (cur + ' ' + word).length > max) lines.push(word);
     else lines[lines.length - 1] = cur ? cur + ' ' + word : word;
   }
-  return lines;
+  if (lines.length !== 2) return lines;
+  // two lines: pick the break that makes them as even as possible
+  const words = text.split(' ');
+  let best = lines;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    if (a.length <= max && b.length <= max && Math.max(a.length, b.length) < Math.max(best[0].length, best[1].length)) best = [a, b];
+  }
+  return best;
 }
 function projectCard(mode, p) {
   const card = new Card({ id: `project-${p.name.toLowerCase()}`, mode, w: 630, h: 230, T: 12, title: `${p.name} (${p.language})`, desc: `${p.description.replace(/\.$/, '')}. Tags: ${p.tags.join(', ')}.` });
@@ -724,10 +670,12 @@ const about = await emit(aboutCard);
 const stack = await emit(stackCard);
 const stats = await emit(statsCard);
 const langs = await emit(languagesCard);
-const streak = await emit(streakCard);
-const projectsHead = await emit(projectsHeadingCard);
+const projectsHead = await emit((m) => headingCard(m, 'projects', 'Projects', 'Selected work. Each card opens the repository.'));
 const projects = [];
 for (const p of config.projects) projects.push([p, await emit((m) => projectCard(m, p))]);
+const ossHead = await emit((m) => headingCard(m, 'open-source', 'Open source', config.openSource.subtitle));
+const oss = [];
+for (const item of config.openSource.items) oss.push([item, await emit((m) => openSourceCard(m, item))]);
 const links = [];
 for (const l of config.links) links.push([l, await emit((m) => linkCard(m, l))]);
 const footer = await emit(footerCard);
@@ -747,9 +695,10 @@ const readme = [
   ...row(pic(about, '100%')),
   ...row(pic(stack, '100%')),
   ...row(pic(stats, '49%'), pic(langs, '49%')),
-  ...row(pic(streak, '100%')),
   ...row(pic(projectsHead, '100%')),
   ...pairs(projects).flatMap((pair) => row(...pair.map(([p, c]) => linked(p.url, pic(c, '49%', `${p.name}: ${p.description} (${p.language})`))))),
+  ...row(pic(ossHead, '100%')),
+  ...pairs(oss).flatMap((pair) => row(...pair.map(([o, c]) => linked(o.url, pic(c, '49%', `${o.repo} #${o.number}: ${o.title}. Status: ${o.status}. ${o.proof}.`))))),
   ...row(...links.map(([l, c]) => linked(l.url, pic(c, '23%', l.label)))),
   ...row(pic(footer, '100%')),
 ].join('\n');

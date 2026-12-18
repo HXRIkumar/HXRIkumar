@@ -13,16 +13,12 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 385 commits, 8 PRs, 2 issues, 0 stars, 27 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 385 commits, 8 PRs, 27 repos (public, all time; tower heights on a log scale)."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: Python 54.6%, TypeScript 26.2%, JavaScript 7.6%, CSS 5.0%, Other 6.7%"></picture>
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions. 629 contributions in the last year. Current streak 14 days (Dec 5 – Dec 18). Longest streak 81 days (Sep 14 – Dec 3)."></picture>
-</div>
-
-<div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects. Selected projects. Each card links to its repository."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects. Selected work. Each card opens the repository."></picture>
 </div>
 
 <div align="center">
@@ -33,6 +29,15 @@
 <div align="center">
 <a href="https://github.com/HXRIkumar/Leadscout"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-leadscout-dark.svg"><img src="profile/cards/project-leadscout-light.svg" width="49%" alt="Leadscout: Turns company pages into cited briefs; drops any claim it can't quote. 92.3% precision. (Python)"></picture></a>
 <a href="https://github.com/HXRIkumar/retailiq"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-retailiq-dark.svg"><img src="profile/cards/project-retailiq-light.svg" width="49%" alt="retailiq: Retention console: RFM segments and Groq-drafted campaigns with a vetted fallback. (TypeScript)"></picture></a>
+</div>
+
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/open-source-dark.svg"><img src="profile/cards/open-source-light.svg" width="100%" alt="Open source. Upstream fixes to LLM tooling. Each card opens the pull request."></picture>
+</div>
+
+<div align="center">
+<a href="https://github.com/promptfoo/promptfoo/pull/12391"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/oss-promptfoo-dark.svg"><img src="profile/cards/oss-promptfoo-light.svg" width="49%" alt="promptfoo/promptfoo #12391: fix(assertions): preserve JavaScript grader method receivers. Status: open · in review. 17 loader cases + 4 compiled-CLI smoke tests."></picture></a>
+<a href="https://github.com/567-labs/instructor/pull/3011"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/oss-instructor-dark.svg"><img src="profile/cards/oss-instructor-light.svg" width="49%" alt="567-labs/instructor #3011: fix(genai): preserve generation options without a response model. Status: fix shipped in v1.18 via #3056. 14 parameterised regression tests."></picture></a>
 </div>
 
 <div align="center">

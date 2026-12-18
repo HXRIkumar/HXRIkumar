@@ -15,7 +15,7 @@
     { "message": "data analyst intern at Tata Electronics, Hosur", "date": "Dec 2025" },
     { "message": "init: B.Tech CSE at SRM Institute of Science and Technology", "date": "2023" }
   ],
-  "stats": ["commits", "pullRequests", "issues", "stars", "repos"],
+  "stats": ["commits", "pullRequests", "repos"],
   "languages": {
     "top": 4,
     "excludeRepos": ["aura_preprocessor", "AURA-2.0"]
@@ -54,6 +54,31 @@
       "tags": ["Next.js", "LLM", "live demo"]
     }
   ],
+  "openSource": {
+    "subtitle": "Upstream fixes to LLM tooling. Each card opens the pull request.",
+    "items": [
+      {
+        "repo": "promptfoo/promptfoo",
+        "number": 12391,
+        "url": "https://github.com/promptfoo/promptfoo/pull/12391",
+        "title": "fix(assertions): preserve JavaScript grader method receivers",
+        "status": "open · in review",
+        "state": "open",
+        "tests": [17, 4],
+        "proof": "17 loader cases + 4 compiled-CLI smoke tests"
+      },
+      {
+        "repo": "567-labs/instructor",
+        "number": 3011,
+        "url": "https://github.com/567-labs/instructor/pull/3011",
+        "title": "fix(genai): preserve generation options without a response model",
+        "status": "fix shipped in v1.18 via #3056",
+        "state": "shipped",
+        "tests": [14],
+        "proof": "14 parameterised regression tests"
+      }
+    ]
+  },
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hari-k-83569a31b/", "icon": "linkedin" },
     { "label": "Email", "url": "mailto:hari.dharmaraj18@gmail.com", "icon": "email" },
@@ -72,6 +97,7 @@
       "text": "#151f32",
       "muted": "#586478",
       "accent": "#2b5bc2",
+      "success": "#1a7f37",
       "squares": ["#e6ebf5", "#bed2f6", "#82a8ed", "#4a75d5", "#2342a3"]
     },
     "dark": {
@@ -80,6 +106,7 @@
       "text": "#eaeff7",
       "muted": "#a4aec2",
       "accent": "#96bfff",
+      "success": "#3fb950",
       "squares": ["#1e2735", "#2c416d", "#3d63b0", "#6290e7", "#a9cbff"]
     }
   }
