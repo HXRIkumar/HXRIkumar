@@ -69,6 +69,28 @@
   ],
   "projects": [
     {
+      "name": "CHECKMATE",
+      "url": "https://github.com/HXRIkumar/checkmate",
+      "description": "Camera checks each scanned item lands in the right bag; 3/3 wrong placements caught on locked real footage.",
+      "language": "Python",
+      "tags": [
+        "computer vision",
+        "tracking",
+        "ONNX"
+      ]
+    },
+    {
+      "name": "Switchboard",
+      "url": "https://github.com/HXRIkumar/switchboard",
+      "description": "Support agent that changes orders and hands hard cases to people; 91% vs 80% task success on 170 conversations.",
+      "language": "Python",
+      "tags": [
+        "LangGraph",
+        "MCP",
+        "evals"
+      ]
+    },
+    {
       "name": "loopwise",
       "url": "https://github.com/HXRIkumar/loopwise",
       "description": "LLM agent proposes campaigns from live data; a human approves every send. Evals gate CI.",
@@ -77,17 +99,6 @@
         "agents",
         "evals",
         "MCP"
-      ]
-    },
-    {
-      "name": "TalentGraph AI",
-      "url": "https://github.com/HXRIkumar/talentgraph-ai",
-      "description": "Résumé analysis that only reports skills found in the text, with explainable scores.",
-      "language": "Python",
-      "tags": [
-        "LangGraph",
-        "FastAPI",
-        "embeddings"
       ]
     },
     {
@@ -110,6 +121,17 @@
         "RAG",
         "evals",
         "FastAPI"
+      ]
+    },
+    {
+      "name": "TalentGraph AI",
+      "url": "https://github.com/HXRIkumar/talentgraph-ai",
+      "description": "Résumé analysis that only reports skills found in the text, with explainable scores.",
+      "language": "Python",
+      "tags": [
+        "LangGraph",
+        "FastAPI",
+        "embeddings"
       ]
     }
   ],
