@@ -13,8 +13,8 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 548 commits, 11 PRs, 28 repos (public, all time; tower heights on a log scale)."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: HTML 38.1%, Python 34.3%, TypeScript 16.8%, JavaScript 4.8%, Other 6.0%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 652 commits, 28 PRs, 29 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: Python 37.1%, HTML 36.4%, TypeScript 16.3%, JavaScript 4.5%, Other 5.7%"></picture>
 </div>
 
 <div align="center">
@@ -22,13 +22,18 @@
 </div>
 
 <div align="center">
-<a href="https://github.com/HXRIkumar/loopwise"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-loopwise-dark.svg"><img src="profile/cards/project-loopwise-light.svg" width="49%" alt="loopwise: LLM agent proposes campaigns from live data; a human approves every send. Evals gate CI. (TypeScript)"></picture></a>
-<a href="https://github.com/HXRIkumar/talentgraph-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-talentgraph-ai-dark.svg"><img src="profile/cards/project-talentgraph-ai-light.svg" width="49%" alt="TalentGraph AI: Résumé analysis that only reports skills found in the text, with explainable scores. (Python)"></picture></a>
+<a href="https://github.com/HXRIkumar/checkmate"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-checkmate-dark.svg"><img src="profile/cards/project-checkmate-light.svg" width="49%" alt="CHECKMATE: Camera checks each scanned item lands in the right bag; 3/3 wrong placements caught on locked real footage. (Python)"></picture></a>
+<a href="https://github.com/HXRIkumar/switchboard"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-switchboard-dark.svg"><img src="profile/cards/project-switchboard-light.svg" width="49%" alt="Switchboard: Support agent that changes orders and hands hard cases to people; 91% vs 80% task success on 170 conversations. (Python)"></picture></a>
 </div>
 
 <div align="center">
+<a href="https://github.com/HXRIkumar/loopwise"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-loopwise-dark.svg"><img src="profile/cards/project-loopwise-light.svg" width="49%" alt="loopwise: LLM agent proposes campaigns from live data; a human approves every send. Evals gate CI. (TypeScript)"></picture></a>
 <a href="https://github.com/HXRIkumar/pulsepoll"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-pulsepoll-dark.svg"><img src="profile/cards/project-pulsepoll-light.svg" width="49%" alt="PulsePoll: Realtime polls on Go, MongoDB and Redis: 100 concurrent voters, exactly 100 durable votes. (Go)"></picture></a>
+</div>
+
+<div align="center">
 <a href="https://github.com/HXRIkumar/AgentProof"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agentproof-dark.svg"><img src="profile/cards/project-agentproof-light.svg" width="49%" alt="AgentProof: Cited support drafts with human review; 38/64 → 50/64 correct on a 64-case eval. (Python)"></picture></a>
+<a href="https://github.com/HXRIkumar/talentgraph-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-talentgraph-ai-dark.svg"><img src="profile/cards/project-talentgraph-ai-light.svg" width="49%" alt="TalentGraph AI: Résumé analysis that only reports skills found in the text, with explainable scores. (Python)"></picture></a>
 </div>
 
 <div align="center">
@@ -49,5 +54,5 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-19."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-20."></picture>
 </div>
