@@ -13,8 +13,8 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 1,755 commits, 107 PRs, 33 repos (public, all time; tower heights on a log scale)."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: Python 37.4%, HTML 32.7%, TypeScript 14.1%, Java 4.8%, Other 11.1%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats. 1,859 commits, 107 PRs, 33 repos (public, all time; tower heights on a log scale)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages. Share of code by bytes: Python 37.8%, HTML 34.3%, TypeScript 12.0%, Java 5.0%, Other 10.9%"></picture>
 </div>
 
 <div align="center">
@@ -54,5 +54,5 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-26."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-27."></picture>
 </div>
