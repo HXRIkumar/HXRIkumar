@@ -54,5 +54,5 @@
 </div>
 
 <div align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-28."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. git push origin main. Everything up-to-date. Cards rebuilt daily, last update 2026-12-29."></picture>
 </div>
